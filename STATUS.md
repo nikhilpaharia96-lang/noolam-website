@@ -5,11 +5,14 @@
 - All images resized and compressed for the web (1.3 GB down to about 13 MB). Cut-outs are `.webp`, photos are `.jpg`.
 - The 36 look thumbnails were shifted by one position in the uploaded files, so they were re-mapped to the right look and piece.
 
+## Added later
+- `hero-loop.mp4` (640x360, silent). A 1080p version would look sharper.
+- `brand-film.mp4` (1280x720, 41 s, with sound).
+
 ## Still missing
 | What | Where | Effect on site |
 |---|---|---|
 | 2 rack pieces: `antique-zari-brocade`, `silver-zari-tissue` | `assets/rack/` | Zari & Brocade filter is hidden. Uncomment the two lines in `js/data.js` after adding the photos. |
-| Brand film `brand-film.mp4` | `assets/film/` | Poster is shown, no Sound button. |
 | 5 reels `reel-01..05.mp4` + posters | `assets/reels/` | The Reels section is hidden. Set `showReels: true` in `js/data.js`. |
 | Optional: `hero-loop.mp4`, rack back views, real logo | | Not needed to launch. |
 
