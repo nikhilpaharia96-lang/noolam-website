@@ -119,8 +119,8 @@ window.NOOLAM_DATA = {
     ["marigold-kattam", "Noolam Marigold Kattam Check", 16800, "checked"],
     ["indigo-kattam", "Noolam Indigo Kattam Check", 17400, "checked"],
     ["rosewood-check", "Noolam Rosewood Check Silk", 18200, "checked"],
-    ["antique-zari-brocade", "Noolam Antique Zari Brocade", 36500, "zari"],
-    ["silver-zari-tissue", "Noolam Silver Zari Tissue", 33800, "zari"]
+    // TODO add photo, then uncomment: ["antique-zari-brocade", "Noolam Antique Zari Brocade", 36500, "zari"],
+    // TODO add photo, then uncomment: ["silver-zari-tissue", "Noolam Silver Zari Tissue", 33800, "zari"]
   ],
   blouseSizes: ["34", "36", "38", "40", "42"],
 
@@ -131,6 +131,7 @@ window.NOOLAM_DATA = {
     right: [5, 6, 7, 8].map(n => `assets/muse/lifestyle-0${n}.jpg`)
   },
 
+  showReels: false, // set true once reel-01..05.mp4 and posters are added
   reels: [
     { n: 1, title: "Ponni Kanjivaram", fabric: "Tissue Kanjivaram", place: "Lamp room, Kanchipuram", dur: "0:16" },
     { n: 2, title: "Marina Morning", fabric: "Hand-block Cotton", place: "Mylapore to the sea", dur: "0:31" },

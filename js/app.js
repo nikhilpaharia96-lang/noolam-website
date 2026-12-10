@@ -81,9 +81,9 @@ function syncState() {
 }
 
 /* ---------- Logo ---------- */
-const lotusMark = `<svg viewBox="0 0 26 18" fill="none" stroke="#e6bd6a" stroke-width="1.1" stroke-linecap="round"><path d="M13 2c2.6 3 2.6 8.5 0 13-2.6-4.500-2.600-10 0-13zM13 15C9 14 5.500 11 5 6c3 .6 5.500 2.500 8 9zM13 15c4-1 7.500-4 8-9-3 .6-5.500 2.500-8 9zM13 15c-5 .6-9.500-1-12-5 3-.8 8 .6 12 5zM13 15c5 .6 9.500-1 12-5-3-.8-8 .6-12 5z"/></svg>`;
-const logoHTML = `<img src="assets/brand/logo-white.svg" alt="NOOLAM Kanchipuram Silk" onerror="this.outerHTML=window.__logoInline">`;
-window.__logoInline = `${lotusMark}<b>NOOLAM</b><small>KANCHIPURAM SILK</small>`;
+const lotusSvg = `<svg viewBox="0 0 26 18" fill="none" stroke="#e6bd6a" stroke-width="1.1" stroke-linecap="round"><path d="M13 2c2.6 3 2.6 8.5 0 13-2.6-4.5-2.6-10 0-13zM13 15C9 14 5.5 11 5 6c3 .6 5.5 2.5 8 9zM13 15c4-1 7.5-4 8-9-3 .6-5.5 2.5-8 9zM13 15c-5 .6-9.5-1-12-5 3-.8 8 .6 12 5zM13 15c5 .6 9.5-1 12-5-3-.8-8 .6-12 5z"/></svg>`;
+window.__lotusSvg = lotusSvg;
+const logoHTML = `<img class="mark" src="assets/brand/logo-mark.png" alt="" width="480" height="308" onerror="this.outerHTML=window.__lotusSvg"><b>NOOLAM</b><small>KANCHIPURAM SILK</small>`;
 $('#logo').innerHTML = logoHTML; $('#footLogo').innerHTML = logoHTML;
 
 /* ---------- Hero ---------- */
@@ -139,7 +139,7 @@ const looks = D.looks.map((l, i) => {
   });
   const total = items.reduce((a, x) => a + x.price, 0);
   const bundle = Math.round(total * (1 - D.bundleDiscount) / 100) * 100;
-  const model = `assets/looks/look-${n}.png`;
+  const model = `assets/looks/look-${n}.webp`;
   reg(`look${n}-bundle`, { name: `Full look · ${l.name}`, price: bundle, img: model, shape: 'cutout', sub: `${items.length} pieces · ${Math.round(D.bundleDiscount * 100)}% off`, contain: true });
   return { ...l, n, items, total, bundle, model };
 });
@@ -191,7 +191,7 @@ addEventListener('resize', () => layoutLooks());
 goLook(0);
 
 /* ---------- Pick a silk ---------- */
-D.silks.forEach((s, i) => reg(`silk${i + 1}`, { name: s.title.join(' '), price: s.price, img: `assets/silks/silk-0${i + 1}.png`, shape: 'cutout', contain: true }));
+D.silks.forEach((s, i) => reg(`silk${i + 1}`, { name: s.title.join(' '), price: s.price, img: `assets/silks/silk-0${i + 1}.webp`, shape: 'cutout', contain: true }));
 $('#silkFan').innerHTML = D.silks.map((s, i) => {
   const t = i - (D.silks.length - 1) / 2, id = `silk${i + 1}`;
   return `<article class="silk-card" style="--c1:${s.c1};--c2:${s.c2};--tc:${s.tc};--rot:${(t * 5.5).toFixed(2)}deg;--ty:${(t * t * 9).toFixed(1)}px">
@@ -219,11 +219,11 @@ $$('.silk-card').forEach(c => {
 const rack = D.rack.map(([slug, name, price, cat, sleeve]) => {
   const id = 'rack-' + slug;
   const sizes = (cat === 'blouse' || cat === 'half') ? D.blouseSizes : ['Free size'];
-  reg(id, { name, price, img: `assets/rack/${slug}-front.png`, shape: 'hanger' });
-  return { id, slug, name, price, cat, sizes, front: `assets/rack/${slug}-front.png`, back: `assets/rack/${slug}-back.png` };
+  reg(id, { name, price, img: `assets/rack/${slug}-front.webp`, shape: 'hanger' });
+  return { id, slug, name, price, cat, sizes, front: `assets/rack/${slug}-front.webp`, back: `assets/rack/${slug}-back.webp` };
 });
 let rackCat = 'all';
-$('#rackChips').innerHTML = D.rackCats.map(([k, label]) => {
+$('#rackChips').innerHTML = D.rackCats.filter(([k]) => k === 'all' || rack.some(r => r.cat === k)).map(([k, label]) => {
   const n = k === 'all' ? rack.length : rack.filter(r => r.cat === k).length;
   return `<button class="chip${k === 'all' ? ' on' : ''}" data-cat="${k}" role="tab" aria-selected="${k === 'all'}">${esc(label)} <em>${n}</em></button>`;
 }).join('');
@@ -309,7 +309,7 @@ $('#detailAdd').onclick = () => { if (dSize) addToBag(dList[dI].id, dSize === 'F
   const pill = document.createElement('button'); pill.className = 'sound';
   const setPill = () => pill.innerHTML = `<svg class="i"><use href="#i-vol-${v.muted ? 'off' : 'on'}"/></svg>Sound ${v.muted ? 'off' : 'on'}`;
   pill.onclick = () => { v.muted = !v.muted; v.play?.().catch(() => {}); setPill(); };
-  setPill(); inner.appendChild(pill);
+  setPill(); pill.hidden = true; inner.appendChild(pill); v.addEventListener('loadeddata', () => { pill.hidden = false; });
   new IntersectionObserver(([e]) => e.isIntersecting ? v.play?.().catch(() => {}) : v.pause?.(), { threshold: .35 }).observe(inner);
   const col = list => { const h = list.map((s, i) => img(s, { alt: '', w: 800, h: 1000 })).join(''); return h + h; };
   $('#colLeft').innerHTML = col(f.left); $('#colRight').innerHTML = col(f.right);
@@ -342,7 +342,7 @@ function layoutReels() {
     const bar = $('.reel-bar i', el);
     if (now) {
       bar.classList.remove('run'); void bar.offsetWidth; bar.style.setProperty('--dur', '5s'); if (reelPlaying) bar.classList.add('run');
-      if (!el.querySelector('video')) { const v = video(reelCards[i].video, 'autoplay'); v.style.borderRadius = 'inherit'; el.insertBefore(v, el.children[1]); v.play?.().catch(() => {}); }
+      if (!D.showReels) { /* reels off */ } else if (!el.querySelector('video')) { const v = video(reelCards[i].video, 'autoplay'); v.style.borderRadius = 'inherit'; el.insertBefore(v, el.children[1]); v.play?.().catch(() => {}); }
       else el.querySelector('video').play?.().catch(() => {});
     } else if (was) { el.querySelector('video')?.pause(); }
   });
@@ -381,6 +381,7 @@ draggable(reelsStage, { onDrag() {}, onRelease: dx => { if (dx < -60) goReel(1);
 hWheel(reelsStage, goReel);
 addEventListener('resize', layoutReels);
 layoutReels();
+if (!D.showReels) { $('.reels-head').hidden = true; reelsStage.hidden = true; }
 
 /* ---------- Bridal ---------- */
 D.bridal.forEach((b, i) => reg(`bridal${i + 1}`, { name: b.name, price: Math.round(b.price * (1 - (b.off || 0) / 100)), img: b.img, shape: 'photo', sub: `${b.fabric} · ${b.pallu}` }));
