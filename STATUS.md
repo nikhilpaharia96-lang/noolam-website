@@ -6,14 +6,16 @@
 - The 36 look thumbnails were shifted by one position in the uploaded files, so they were re-mapped to the right look and piece.
 
 ## Added later
-- `hero-loop.mp4` (640x360, silent). A 1080p version would look sharper.
+- `hero-loop.mp4` (1920x1080, 10 s, silent).
 - `brand-film.mp4` (1280x720, 41 s, with sound).
+
+- Reels 01 (Ponni Kanjivaram), 02 (Marina Morning), 03 (Kaali Banarasi) with posters. These are 360x640 clips, so they look soft in full screen.
 
 ## Still missing
 | What | Where | Effect on site |
 |---|---|---|
 | 2 rack pieces: `antique-zari-brocade`, `silver-zari-tissue` | `assets/rack/` | Zari & Brocade filter is hidden. Uncomment the two lines in `js/data.js` after adding the photos. |
-| 5 reels `reel-01..05.mp4` + posters | `assets/reels/` | The Reels section is hidden. Set `showReels: true` in `js/data.js`. |
+| Reels 04 (Pachai Pattu, green Kanjivaram, bride's chamber) and 05 (Galli Sindoor, vermilion georgette, old-city lane) + posters | `assets/reels/` | The Reels section stays hidden. Set `showReels: true` in `js/data.js` once both are added. |
 | Optional: `hero-loop.mp4`, rack back views, real logo | | Not needed to launch. |
 
 ## Before going live

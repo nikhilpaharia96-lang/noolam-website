@@ -133,9 +133,9 @@ window.NOOLAM_DATA = {
 
   showReels: false, // set true once reel-01..05.mp4 and posters are added
   reels: [
-    { n: 1, title: "Ponni Kanjivaram", fabric: "Tissue Kanjivaram", place: "Lamp room, Kanchipuram", dur: "0:16" },
-    { n: 2, title: "Marina Morning", fabric: "Hand-block Cotton", place: "Mylapore to the sea", dur: "0:31" },
-    { n: 3, title: "Kaali Banarasi", fabric: "Banarasi Katan", place: "Studio, Varanasi red", dur: "0:17" },
+    { n: 1, title: "Ponni Kanjivaram", fabric: "Tissue Kanjivaram", place: "Lamp room, Kanchipuram", dur: "0:08" },
+    { n: 2, title: "Marina Morning", fabric: "Hand-block Cotton", place: "Mylapore to the sea", dur: "0:08" },
+    { n: 3, title: "Kaali Banarasi", fabric: "Banarasi Katan", place: "Studio, Varanasi red", dur: "0:08" },
     { n: 4, title: "Pachai Pattu", fabric: "Kanjivaram Silk", place: "The bride's chamber", dur: "0:15" },
     { n: 5, title: "Galli Sindoor", fabric: "Georgette Silk", place: "Old-city lanes", dur: "0:38" }
   ].map(r => ({ ...r, video: `assets/reels/reel-0${r.n}.mp4`, poster: `assets/reels/reel-0${r.n}-poster.jpg` })),
