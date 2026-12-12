@@ -131,13 +131,13 @@ window.NOOLAM_DATA = {
     right: [5, 6, 7, 8].map(n => `assets/muse/lifestyle-0${n}.jpg`)
   },
 
-  showReels: false, // set true once reel-01..05.mp4 and posters are added
+  showReels: true, // all 5 reels are in
   reels: [
     { n: 1, title: "Ponni Kanjivaram", fabric: "Tissue Kanjivaram", place: "Lamp room, Kanchipuram", dur: "0:08" },
     { n: 2, title: "Marina Morning", fabric: "Hand-block Cotton", place: "Mylapore to the sea", dur: "0:08" },
     { n: 3, title: "Kaali Banarasi", fabric: "Banarasi Katan", place: "Studio, Varanasi red", dur: "0:08" },
-    { n: 4, title: "Pachai Pattu", fabric: "Kanjivaram Silk", place: "The bride's chamber", dur: "0:15" },
-    { n: 5, title: "Galli Sindoor", fabric: "Georgette Silk", place: "Old-city lanes", dur: "0:38" }
+    { n: 4, title: "Pachai Pattu", fabric: "Kanjivaram Silk", place: "The bride's chamber", dur: "0:10" },
+    { n: 5, title: "Galli Sindoor", fabric: "Georgette Silk", place: "Old-city lanes", dur: "0:09" }
   ].map(r => ({ ...r, video: `assets/reels/reel-0${r.n}.mp4`, poster: `assets/reels/reel-0${r.n}-poster.jpg` })),
 
   bridal: [
