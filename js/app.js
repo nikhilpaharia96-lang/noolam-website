@@ -204,6 +204,7 @@ $('#silkFan').innerHTML = D.silks.map((s, i) => {
     <button class="silk-add" data-add="${id}" aria-label="Add ${esc(s.title.join(' '))} to bag"><svg class="i"><use href="#i-plus"/></svg></button>
   </article>`;
 }).join('');
+$('#silkFan').addEventListener('click', e => { const b = e.target.closest('.silk-add'); if (!b) return; b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400); });
 $$('.silk-card').forEach(c => {
   if (reduce) return;
   c.addEventListener('pointermove', e => {
