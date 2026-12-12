@@ -183,8 +183,21 @@ ul{list-style:none;padding:0}
 .chip:hover{transform:translateY(-2px)}
 .chip.on{background:var(--maroon);color:#fff;outline:2px solid var(--gold);outline-offset:3px}
 .chip.on em{background:#fff}
-.rail-wrap{margin-top:60px;position:relative}
-.rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;padding:0 clamp(20px,4vw,56px)}
+.rack-lede{margin:18px auto 0;max-width:52ch;text-align:center}
+.rail-wrap{margin-top:56px;position:relative}
+.rail-wrap::before,.rail-wrap::after{content:"";position:absolute;top:0;bottom:0;width:clamp(30px,6vw,90px);z-index:2;pointer-events:none;opacity:0;transition:opacity .3s}
+.rail-wrap::before{left:0;background:linear-gradient(90deg,#fcfaf6,transparent)}
+.rail-wrap::after{right:0;background:linear-gradient(270deg,#fcfaf6,transparent)}
+.rail-wrap.fade-l::before,.rail-wrap.fade-r::after{opacity:1}
+.rail-btn{position:absolute;top:42%;z-index:4;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--maroon);border:1px solid var(--gold);box-shadow:0 10px 24px -10px rgba(90,40,20,.45);transition:transform .3s var(--ease),background .3s,color .3s}
+.rail-btn[hidden]{display:none}
+.rail-btn:hover{background:var(--maroon);color:#fff;transform:scale(1.08)}
+.rail-btn.prev{left:clamp(10px,2vw,28px)}.rail-btn.next{right:clamp(10px,2vw,28px)}
+.hanger .tag{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);width:max-content;max-width:calc(100% - 4px);display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;transition:opacity .3s}
+.hanger .tag b{font-size:12.5px;font-weight:600;line-height:1.25;color:var(--ink);white-space:normal}
+.hanger .tag i{font-style:normal;font-size:13px;color:var(--maroon);font-weight:600}
+.hanger.lift .tag{opacity:0}
+.rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;padding:0 clamp(20px,4vw,56px) 96px;margin-bottom:-60px}
 .rail::-webkit-scrollbar{display:none}
 .rail-track{position:relative;display:flex;justify-content:center;min-width:100%;width:max-content;padding-top:18px;margin:0 auto}
 .rail-track::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px;background:linear-gradient(#f4f4f4,#a9a9a9 55%,#d8d8d8);box-shadow:0 3px 6px rgba(0,0,0,.18)}
@@ -195,7 +208,7 @@ ul{list-style:none;padding:0}
 .hanger:hover img,.hanger:focus-visible img{transform:translateY(-6px) scale(1.07)}
 .hanger.off{width:0;margin-inline:0;opacity:0;transform:translateY(-24px) scale(.8);pointer-events:none;overflow:hidden}
 .hanger.lift img{opacity:0}
-.rack-caption{text-align:center;margin-top:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;min-height:20px;color:var(--ink)}
+.rack-caption{text-align:center;margin-top:30px;font-size:14px;min-height:22px;color:var(--muted)}
 .rack-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* Rack detail */

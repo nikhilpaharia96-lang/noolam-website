@@ -229,21 +229,30 @@ $('#rackChips').innerHTML = D.rackCats.filter(([k]) => k === 'all' || rack.some(
   const n = k === 'all' ? rack.length : rack.filter(r => r.cat === k).length;
   return `<button class="chip${k === 'all' ? ' on' : ''}" data-cat="${k}" role="tab" aria-selected="${k === 'all'}">${esc(label)} <em>${n}</em></button>`;
 }).join('');
-$('#railTrack').innerHTML = rack.map(r => `<button class="hanger" data-id="${r.id}" aria-label="${esc(r.name)}, ${inr(r.price)}">${img(r.front, { alt: r.name, shape: 'hanger', w: 900, h: 1200 })}</button>`).join('');
+$('#railTrack').innerHTML = rack.map(r => `<button class="hanger" data-id="${r.id}" aria-label="${esc(r.name)}, ${inr(r.price)}">${img(r.front, { alt: '', shape: 'hanger', w: 900, h: 1200 })}<span class="tag"><b>${esc(r.name.replace(/^Noolam\s+/, ''))}</b><i>${inr(r.price)}</i></span></button>`).join('');
 const visibleRack = () => rack.filter(r => rackCat === 'all' || r.cat === rackCat);
 function applyRack() {
   const vis = new Set(visibleRack().map(r => r.id));
   $$('.hanger').forEach(h => h.classList.toggle('off', !vis.has(h.dataset.id)));
   $$('.chip').forEach(c => { const on = c.dataset.cat === rackCat; c.classList.toggle('on', on); c.setAttribute('aria-selected', on); });
   $('#rackCount').textContent = `Explore the collection · ${vis.size} pieces`;
-  $('#rackCaption').innerHTML = '&nbsp;'; $('#rail').scrollLeft = 0;
+  cap(null); $('#rail').scrollLeft = 0; railBtns();
 }
 $('#rackChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { rackCat = c.dataset.cat; applyRack(); } });
-const cap = r => { $('#rackCaption').textContent = r ? `${r.name} · ${inr(r.price)}` : ' '; };
+const RACK_HINT = 'Drag, scroll or use the arrows. Tap a piece to see it up close.';
+const cap = r => { $('#rackCaption').textContent = r ? `${r.name} · ${inr(r.price)}` : RACK_HINT; };
+function railBtns() {
+  const el = $('#rail'), max = el.scrollWidth - el.clientWidth;
+  $('#railPrev').hidden = el.scrollLeft < 8; $('#railNext').hidden = el.scrollLeft > max - 8;
+  const w = $('.rail-wrap'); w.classList.toggle('fade-l', el.scrollLeft >= 8); w.classList.toggle('fade-r', el.scrollLeft <= max - 8);
+}
+$('#rail').addEventListener('scroll', railBtns, { passive: true }); addEventListener('resize', railBtns);
+$('#railPrev').addEventListener('click', () => $('#rail').scrollBy({ left: -$('#rail').clientWidth * .7, behavior: 'smooth' }));
+$('#railNext').addEventListener('click', () => $('#rail').scrollBy({ left: $('#rail').clientWidth * .7, behavior: 'smooth' }));
 $('#railTrack').addEventListener('mouseover', e => { const h = e.target.closest('.hanger'); if (h) cap(rack.find(r => r.id === h.dataset.id)); });
 $('#railTrack').addEventListener('focusin', e => { const h = e.target.closest('.hanger'); if (h) cap(rack.find(r => r.id === h.dataset.id)); });
 $('#railTrack').addEventListener('mouseleave', () => cap(null));
-applyRack();
+applyRack(); setTimeout(railBtns, 300);
 // drag to scroll rail
 (() => {
   const rail = $('#rail'); let on = false, sx = 0, sl = 0, moved = 0;
