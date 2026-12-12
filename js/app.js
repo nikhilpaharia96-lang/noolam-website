@@ -487,12 +487,31 @@ addEventListener('keydown', e => {
 });
 syncState();
 
-/* ---------- Nav: scroll-spy + mobile menu ---------- */
-const links = $('#navLinks');
-$('#menuBtn').onclick = e => { const o = links.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
-links.addEventListener('click', () => links.classList.remove('open'));
+/* ---------- Nav: scroll-spy, sliding pill, progress, mobile menu ---------- */
+const links = $('#navLinks'), navWrap = $('.nav-wrap'), ind = $('.nav-ind'), menuBtn = $('#menuBtn');
+function moveInd() {
+  const a = $('[data-spy].active', links);
+  if (!a || !links.offsetParent || getComputedStyle(links).position === 'absolute') { ind.style.opacity = 0; return; }
+  ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+}
+const setMenu = o => { links.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
+menuBtn.onclick = () => setMenu(!links.classList.contains('open'));
+links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+addEventListener('pointerdown', e => { if (links.classList.contains('open') && !e.target.closest('.nav')) setMenu(false); });
+let tick = false;
+function onScroll() {
+  tick = false;
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  navWrap.classList.toggle('compact', y > 60);
+  $('#navProgress').style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
+}
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', () => { setMenu(false); moveInd(); });
+onScroll();
 const spy = new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) $$('[data-spy]').forEach(a => a.classList.toggle('active', a.dataset.spy === en.target.id));
+  if (en.isIntersecting) { $$('[data-spy]').forEach(a => { const on = a.dataset.spy === en.target.id; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); moveInd(); }
 }), { rootMargin: '-45% 0px -50% 0px' });
+document.fonts?.ready.then(moveInd); moveInd();
 ['home', 'look', 'silk', 'rack', 'muse', 'bridal', 'weave'].forEach(id => spy.observe($('#' + id)));
 })();

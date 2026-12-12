@@ -49,7 +49,7 @@
 <header class="nav-wrap">
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#home" id="logo" aria-label="NOOLAM home"></a>
-    <div class="nav-links" id="navLinks">
+    <div class="nav-links" id="navLinks"><span class="nav-ind" aria-hidden="true"></span>
       <a href="#home" data-spy="home" class="active">Home</a>
       <a href="#look" data-spy="look">Try the Look</a>
       <a href="#silk" data-spy="silk">Pick a Silk</a>
@@ -57,13 +57,15 @@
       <a href="#muse" data-spy="muse">The Muse</a>
       <a href="#bridal" data-spy="bridal">Bridal</a>
       <a href="#weave" data-spy="weave">The Weave</a>
+      <a href="#visit" class="nav-links-cta">Visit the Store</a>
     </div>
     <div class="nav-actions">
       <button class="icon-btn" id="openWish" aria-label="Wishlist"><svg class="i"><use href="#i-heart"/></svg><span class="badge" id="wishCount" hidden>0</span></button>
       <button class="icon-btn" id="openBag" aria-label="Shopping bag"><svg class="i"><use href="#i-bag"/></svg><span class="badge" id="bagCount" hidden>0</span></button>
       <a class="btn btn-maroon btn-sm nav-cta" href="#visit">Visit the Store <span class="ico"><svg class="i"><use href="#i-arrow-r"/></svg></span></a>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg class="i"><use href="#i-menu"/></svg></button>
     </div>
+    <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
   </nav>
 </header>
 
