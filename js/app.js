@@ -513,5 +513,5 @@ const spy = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) { $$('[data-spy]').forEach(a => { const on = a.dataset.spy === en.target.id; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); moveInd(); }
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.fonts?.ready.then(moveInd); moveInd();
-['home', 'look', 'silk', 'rack', 'muse', 'bridal', 'weave'].forEach(id => spy.observe($('#' + id)));
+['home', 'moods', 'look', 'silk', 'rack', 'muse', 'bridal', 'weave'].forEach(id => spy.observe($('#' + id)));
 })();
