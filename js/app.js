@@ -103,14 +103,16 @@ $('#logo').innerHTML = logoHTML; $('#footLogo').innerHTML = logoHTML;
 /* ---------- Six moods ---------- */
 const archPath = 'M0 150 L0 72 L7 72 L7 62 L12 62 C22 62 29 52 35 40 C41 28 47 16 50 6 C53 16 59 28 65 40 C71 52 78 62 88 62 L93 62 L93 72 L100 72 L100 150 Z';
 $('#moodsGrid').innerHTML = D.moods.map(m => `
-  <article class="mood">
+  <a class="mood" href="#rack" aria-label="${esc(m.title)}: browse the rack">
     <div class="arch">
       <svg class="finial" viewBox="0 0 24 28" fill="currentColor"><circle cx="12" cy="4" r="2.2"/><path d="M12 6v3M7.500 15Q12 6 16.500 15z"/><rect x="6" y="15" width="12" height="2.500" rx="1"/><rect x="8" y="19" width="8" height="2" rx="1"/></svg>
       <div class="photo">${img(m.img, { alt: m.title, w: 1200, h: 1800 })}</div>
       <svg class="arch-line" viewBox="0 0 100 150" preserveAspectRatio="none"><path d="${archPath}" fill="none" stroke="#c9973f" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path transform="translate(5 8) scale(.9 .92)" d="${archPath}" fill="none" stroke="#e6bd6a" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
     </div>
     <h3>${esc(m.title)}</h3>
-  </article>`).join('');
+    <p class="mood-note">${esc(m.note || '')}</p>
+    <span class="mood-cta">Browse the rack</span>
+  </a>`).join('');
 
 /* ---------- Generic drag helper ---------- */
 function draggable(el, { onDrag, onRelease }) {

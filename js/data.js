@@ -31,12 +31,12 @@ window.NOOLAM_DATA = {
   ],
 
   moods: [
-    { title: "Wedding Edit", img: "assets/moods/wedding-edit.jpg" },
-    { title: "Kanchipuram Icons", img: "assets/moods/kanchipuram-icons.jpg" },
-    { title: "Banarasi Heirlooms", img: "assets/moods/banarasi-heirlooms.jpg" },
-    { title: "Festive Radiance", img: "assets/moods/festive-radiance.jpg" },
-    { title: "Zari Signatures", img: "assets/moods/zari-signatures.jpg" },
-    { title: "Bridal Élan", img: "assets/moods/bridal-elan.jpg" }
+    { title: "Wedding Edit", note: "Red and gold for the main muhurtham", img: "assets/moods/wedding-edit.jpg" },
+    { title: "Kanchipuram Icons", note: "Temple borders, bold contrast, pure mulberry", img: "assets/moods/kanchipuram-icons.jpg" },
+    { title: "Banarasi Heirlooms", note: "Deep jewel tones, brocade you pass down", img: "assets/moods/banarasi-heirlooms.jpg" },
+    { title: "Festive Radiance", note: "Saffron and sunlight for celebrations", img: "assets/moods/festive-radiance.jpg" },
+    { title: "Zari Signatures", note: "Silver-core zari that catches every lamp", img: "assets/moods/zari-signatures.jpg" },
+    { title: "Bridal Élan", note: "Bridal sets with the bride's whole circle", img: "assets/moods/bridal-elan.jpg" }
   ],
 
   /* Try the Look — each look = 1 model cut-out + 6 product thumbnails */
